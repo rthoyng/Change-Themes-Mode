@@ -1,0 +1,364 @@
+    * {
+      box-sizing: border-box;
+      border: 0;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      transition: all 0.5s ease-in-out;
+    }
+
+    :root {
+      --color-text: #ffffff;
+      --color-primary1: #b9c4d8;
+      --color-primary2: #727a88;
+      --color-accent: #617385;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(var(--color-primary1), var(--color-primary2));
+      margin-bottom: 0;
+    }
+
+    @media only screen and (max-width: 890px) {
+      body {
+        flex-direction: column;
+      }
+    }
+
+    .quake-theme {
+      --color-text: #ff0504;
+      --color-primary1: #353535;
+      --color-primary2: #0f0f0f;
+      --color-accent: #695437;
+      --border-radius: 0;
+      --transform-deg: rotate(45deg);
+      --justify-pos: space-between;
+      --align-pos: center;
+    }
+    .rosemary-theme {
+      --color-text: #d6e4ff;
+      --color-primary1: #fcc4c8;
+      --color-primary2: #aa656f;
+      --color-accent: #b794d0;
+      --border-radius: 50px;
+      --transform-deg: rotate(90deg);
+      --justify-pos: flex-start;
+      --align-pos: space-around;
+    }
+    .toxic-theme {
+      --color-text: #00eaff;
+      --color-primary1: #fefef5;
+      --color-primary2: #7e7e69;
+      --color-accent: #38226e;
+      --border-radius: 4px;
+      --transform-deg: rotate(30deg);
+      --justify-pos: space-around;
+      --align-pos: center;
+    }
+    .icy-theme {
+      --color-text: #ffffff;
+      --color-primary1: #b9c4d8;
+      --color-primary2: #4b5058;
+      --color-accent: #617385;
+      --border-radius: 30px;
+      --transform-deg: rotate(0deg);
+      --justify-pos: flex-end;
+      --align-pos: stretch;
+    }
+    .halloween-theme {
+      --color-text: #00ff22;
+      --color-primary1: #593f75;
+      --color-primary2: #211429;
+      --color-accent: #c800be;
+      --border-radius: 10px;
+      --transform-deg: rotate(130deg);
+      --justify-pos: center;
+      --align-pos: baseline;
+    }
+
+    button {
+      background-color: var(--color-primary1);
+      color: var(--color-text);
+      transition: background-color 0.4s ease-in-out;
+      cursor: pointer;
+      margin-bottom: 3px;
+      padding: 4px 10px;
+      width: 100%;
+      font-size: clamp(10px, 1vw, 16px);
+    }
+
+    @media only screen and (max-width: 890px) {
+      button {
+        margin: 2px;
+        padding: 2px 6px;
+        width: 100px;
+      }
+    }
+
+    button:hover {
+      background-color: var(--color-primary2);
+    }
+
+    h1,
+    h2,
+    .fa-barcode {
+      font-size: clamp(16px, 3vw, 26px);
+    }
+
+    .container-grid {
+      width: 600px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      height: 600px;
+      gap: 10px;
+    }
+
+    @media only screen and (max-width: 620px) {
+      .container-grid {
+        width: 400px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        height: 400px;
+        gap: 10px;
+      }
+    }
+
+    .square {
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      border: 2px solid var(--color-text);
+      background-color: var(--color-accent);
+      color: var(--color-text);
+      border-radius: var(--border-radius);
+      display: flex;
+      justify-content: var(--justify-pos);
+      align-items: var(--align-pos);
+      transition: all 0.4s ease-in-out;
+    }
+
+    .container-info {
+      width: 250px;
+      height: 600px;
+      border: 2px solid var(--color-text);
+      color: var(--color-text);
+      margin-left: 10px;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .container-info {
+        width: 600px;
+        height: 100px;
+        display: flex;
+        flex-direction: row;
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .container-info {
+        width: 400px;
+        display: flex;
+        flex-direction: column;
+        height: 200px;
+      }
+    }
+
+    .box {
+      width: 20%;
+      height: 20%;
+      background-color: var(--color-text);
+      border-radius: var(--border-radius);
+      margin: 3%;
+      transform: var(--transform-deg);
+    }
+
+    .text {
+      font-family: monospace;
+    }
+
+    .info-top {
+      height: 40%;
+      padding: 10px;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .info-top {
+        width: 40%;
+        padding: 5px;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .info-top {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .info-top p {
+      font-size: clamp(10px, 1vw, 16px);
+    }
+
+    .info-top div {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .info-middle {
+      height: 40%;
+      padding: 10px;
+      border-top: 1px solid var(--color-text);
+      border-bottom: 1px solid var(--color-text);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .info-middle {
+        border-top: none;
+        border-bottom: none;
+        border-left: 1px solid var(--color-text);
+        border-right: 1px solid var(--color-text);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 40%;
+        padding: 5px;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .info-middle {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--color-text);
+        border-bottom: 1px solid var(--color-text);
+        border-left: 0;
+        border-right: 0;
+      }
+    }
+
+    .info-middle-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .info-middle-flex {
+        display: flex;
+        flex-direction: row;
+      }
+    }
+
+    .button-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .button-container {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto auto;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .button-container {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        grid-template-rows: auto auto;
+      }
+    }
+
+    .info-bottom {
+      height: 20%;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .info-bottom {
+        display: flex;
+        flex-direction: column;
+        width: 20%;
+        padding: 5px;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .info-bottom {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        padding: 5px;
+      }
+    }
+
+    .info-bottom-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      font-size: clamp(16px, 3vw, 26px);
+      padding: 0;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .info-bottom-flex {
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .info-bottom-flex {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+        width: 100%;
+        padding: 5px;
+      }
+    }
+
+    .info-bottom-flex div i {
+      padding-left: 5px;
+    }
+
+    .info-bottom-flex div p {
+      border-left: solid 1px var(--color-text);
+      padding-left: 10px;
+    }
+
+    @media only screen and (max-width: 890px) {
+      .info-bottom-flex div p {
+        margin-top: 10px;
+        border-top: solid 1px var(--color-text);
+        border-left: none;
+        padding-left: 0px;
+      }
+    }
+
+    @media only screen and (max-width: 620px) {
+      .info-bottom-flex div p {
+        border-top: 0;
+        border-left: solid 1px var(--color-text);
+        padding-left: 5px;
+      }
+    }
